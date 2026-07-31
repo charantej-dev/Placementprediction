@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Dataset &middot; Placement Prediction System{% endblock %}
+{% block eyebrow %}Stage 01{% endblock %}
+{% block page_title %}Dataset{% endblock %}
+
+{% block content %}
+
+<p class="lede-sm">
+    The raw student records this whole pipeline is built on &mdash;
+    <strong>{{ summary.rows }}</strong> students,
+    <strong>{{ summary.columns }}</strong> columns, one target:
+    <code>{{ summary.target }}</code>.
+</p>
+
+<div class="stat-strip">
+    <div class="stat">
+        <div class="value">{{ "{:,}".format(summary.rows) }}</div>
+        <div class="label">rows</div>
+    </div>
+    <div class="stat">
+        <div class="value">{{ summary.columns }}</div>
+        <div class="label">columns</div>
+    </div>
+    <div class="stat">
+        <div class="value accent">{{ summary.target }}</div>
+        <div class="label">target column</div>
+    </div>
+    <div class="stat">
+        <div class="value">{{ "{:,}".format(summary.missing_total) }}</div>
+        <div class="label">missing values</div>
+    </div>
+</div>
+
+<p class="section-label">Target distribution</p>
+<div class="dist-bars">
+    <div class="dist-row">
+        <span class="dist-label">Placed</span>
+        <div class="dist-track">
+            <div class="dist-fill gold" style="width: {{ target_dist.placed_pct }}%;"></div>
+        </div>
+        <span class="dist-value">{{ "{:,}".format(target_dist.placed) }} &middot; {{ target_dist.placed_pct }}%</span>
+    </div>
+    <div class="dist-row">
+        <span class="dist-label">Not placed</span>
+        <div class="dist-track">
+            <div class="dist-fill slate" style="width: {{ target_dist.not_placed_pct }}%;"></div>
+        </div>
+        <span class="dist-value">{{ "{:,}".format(target_dist.not_placed) }} &middot; {{ target_dist.not_placed_pct }}%</span>
+    </div>
+</div>
+
+<p class="section-label">Columns ({{ columns|length }})</p>
+<div class="table-scroll">
+    <table class="data-table col-table">
+        <thead>
+            <tr>
+                <th>Column</th>
+                <th>Type</th>
+                <th>Missing</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for col in columns %}
+            <tr>
+                <td class="mono">{{ col.name }}</td>
+                <td class="mono muted">{{ col.dtype }}</td>
+                <td class="mono {{ 'flag' if col.missing > 0 else 'muted' }}">{{ col.missing }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<p class="section-label">Preview &middot; first {{ preview.rows|length }} rows</p>
+<div class="table-scroll">
+    <table class="data-table preview-table">
+        <thead>
+            <tr>
+                {% for col in preview.columns %}
+                <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in preview.rows %}
+            <tr>
+                {% for col in preview.columns %}
+                <td class="mono">{{ row[col] }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

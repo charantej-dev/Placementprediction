@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Placement Prediction System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,450;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="shell">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-mark">ML &middot; Career Analytics</span>
+                <span class="brand-name">Placement<br>Prediction System</span>
+            </div>
+
+            <span class="pipeline-label">The Pipeline</span>
+            <ul class="pipeline-nav">
+                <li><a href="/" class="{{ 'active' if active == 'home' else '' }}"><span class="step-no">&middot;</span>Home</a></li>
+                <li><a href="/dataset" class="{{ 'active' if active == 'dataset' else '' }}"><span class="step-no">01</span>Dataset</a></li>
+                <li><a href="/eda" class="{{ 'active' if active == 'eda' else '' }}"><span class="step-no">02</span>EDA</a></li>
+                <li><a href="/preprocessing" class="{{ 'active' if active == 'preprocessing' else '' }}"><span class="step-no">03</span>Preprocessing</a></li>
+                <li><a href="/models" class="{{ 'active' if active == 'models' else '' }}"><span class="step-no">04</span>Models</a></li>
+                <li><a href="/evaluation" class="{{ 'active' if active == 'evaluation' else '' }}"><span class="step-no">05</span>Evaluation</a></li>
+                <li><a href="/comparison" class="{{ 'active' if active == 'comparison' else '' }}"><span class="step-no">06</span>Comparison</a></li>
+                <li><a href="/prediction" class="{{ 'active' if active == 'prediction' else '' }}"><span class="step-no">07</span>Prediction</a></li>
+            </ul>
+
+            <div class="sidebar-foot">Flask &middot; scikit-learn<br>build v0.1</div>
+        </aside>
+
+        <div class="main">
+            <div class="topbar">
+                <div>
+                    <span class="eyebrow">{% block eyebrow %}Overview{% endblock %}</span>
+                    <h1>{% block page_title %}Placement Prediction System{% endblock %}</h1>
+                </div>
+            </div>
+
+            <div class="content">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

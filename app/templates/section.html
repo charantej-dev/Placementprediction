@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} &middot; Placement Prediction System{% endblock %}
+{% block eyebrow %}Stage {{ step_no }}{% endblock %}
+{% block page_title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="empty-state">
+    <span class="step-no">{{ step_no }}</span>
+    <h2>{{ page_title }} isn't wired up yet</h2>
+    <p>{{ description }}</p>
+</div>
+
+{% endblock %}
